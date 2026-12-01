@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: indihealth360-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: indihealth
+      POSTGRES_PASSWORD: indihealth_dev
+      POSTGRES_DB: indihealth360
+    ports:
+      - "5432:5432"
+    volumes:
+      - indihealth360_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U indihealth -d indihealth360"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  indihealth360_pgdata:

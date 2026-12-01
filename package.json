@@ -1,0 +1,20 @@
+{
+  "name": "indihealth-360",
+  "private": true,
+  "version": "0.2.0",
+  "packageManager": "pnpm@9.15.4",
+  "scripts": {
+    "dev:mobile": "pnpm --filter @indihealth/mobile start",
+    "dev:web": "pnpm --filter @indihealth/portals dev",
+    "build:web": "pnpm --filter @indihealth/portals build",
+    "typecheck": "pnpm -r typecheck",
+    "dev:api": "pnpm --filter @indihealth/api dev",
+    "build:api": "pnpm --filter @indihealth/api build",
+    "db:generate": "pnpm --filter @indihealth/api db:generate",
+    "db:push": "pnpm --filter @indihealth/api db:push",
+    "db:seed": "pnpm --filter @indihealth/api db:seed"
+  },
+  "devDependencies": {
+    "typescript": "~5.7.2"
+  }
+}
